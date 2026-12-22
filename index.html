@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Color Grid</title>
+        <style>
+            body{
+                background-color: white;
+                text-align: center;
+                
+                line-height: 0px;
+            }
+            .component{
+                width: 200px; height: 50px;
+                background-color: white; color: black;
+                text-align: center; font-size: 30px; font-family: Arial, Helvetica, sans-serif;
+                border: 5px solid black; border-radius: 0px;
+            }
+            .componentValue{
+                width: 200px; height: 50px;
+                background-color: white; color: black;
+                text-align: center; font-size: 30px; font-family: Arial, Helvetica, sans-serif;
+                border: 5px solid black; border-radius: 0px;
+            }
+            #display{
+                width: 200px; height: 50px;
+                background-color: white; color: black;
+                text-align: center; font-size: 30px; font-family: Arial, Helvetica, sans-serif;
+                border: 5px solid black; border-radius: 0px;
+            }
+            .square{
+                width: 15px; height: 15px;
+                background-color: white;
+                border: 3px solid black; border-radius: 0px;
+
+                margin: 3px;
+                display: inline-block;
+            }
+        </style>
+    </head>
+    <body>
+        <input id="enter1" class="component" type="text"><br><br>
+        <input id="enter1Value" class="componentValue" type="number"><br><br>
+        <button id="display" onclick="displayGrid()">Display</button><br>
+        <script>
+            var divisions=20;
+            for(var row=0; row<=divisions; row++){
+                for(var column=0; column<=divisions; column++){
+                    var square=document.createElement("label");
+                    document.body.appendChild(square);
+                    square.id=row+", "+column;
+                    square.className="square";
+                }
+                var br=document.createElement("br");
+                document.body.appendChild(br);
+            }
+
+            function displayGrid(){
+                for(var row=0; row<=divisions; row++){
+                    for(var column=0; column<=divisions; column++){
+                        if(document.getElementById("enter1").value=="red"){
+                            var red=Number(document.getElementById("enter1Value").value);
+                            var green=row/divisions;
+                            var blue=column/divisions;
+
+                            red=Math.trunc(red*255);
+                            green=Math.trunc(green*255);
+                            blue=Math.trunc(blue*255);
+
+                            document.getElementById(row+", "+column).style.backgroundColor="rgb("+red+", "+green+", "+blue+")";
+                        }else if(document.getElementById("enter1").value=="green"){
+                            var red=row/divisions;
+                            var green=Number(document.getElementById("enter1Value").value);
+                            blue=column/divisions;
+
+                            red=Math.trunc(red*255);
+                            green=Math.trunc(green*255);
+                            blue=Math.trunc(blue*255);
+
+                            document.getElementById(row+", "+column).style.backgroundColor="rgb("+red+", "+green+", "+blue+")";
+                        }else if(document.getElementById("enter1").value=="blue"){
+                            var red=row/divisions;
+                            var green=column/divisions;
+                            var blue=Number(document.getElementById("enter1Value").value);
+
+                            red=Math.trunc(red*255);
+                            green=Math.trunc(green*255);
+                            blue=Math.trunc(blue*255);
+
+                            document.getElementById(row+", "+column).style.backgroundColor="rgb("+red+", "+green+", "+blue+")";
+                        }
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>
